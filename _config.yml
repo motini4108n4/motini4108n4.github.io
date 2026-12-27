@@ -1,0 +1,16 @@
+title: "もちちの倉庫"
+description: "個人開発・技術メモ・ブログ"
+lang: ja
+url: "https://motini4108n4.github.io"
+baseurl: ""
+timezone: Asia/Tokyo
+markdown: kramdown
+permalink: /blog/:year/:month/:day/:title/
+exclude:
+  - README.md
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
