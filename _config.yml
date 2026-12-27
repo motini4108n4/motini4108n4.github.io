@@ -1,5 +1,5 @@
 title: "もちちの倉庫"
-description: "個人開発・技術メモ・ブログ"
+description: "備忘録やらいろいろ"
 lang: ja
 url: "https://motini4108n4.github.io"
 baseurl: ""
@@ -14,3 +14,9 @@ defaults:
       type: posts
     values:
       layout: post
+  - scope:
+      path: "pages"
+      type: pages
+    values:
+      layout: post
+      blog_post: true
