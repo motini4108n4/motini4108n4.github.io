@@ -82,7 +82,7 @@ html{scroll-behavior:smooth} @media(prefers-reduced-motion:reduce){html{scroll-b
  const translate=(ja,en)=>document.documentElement.lang==='en'?en:ja;
  const copy=async value=>{try{await navigator.clipboard.writeText(value);return true}catch(e){const input=document.createElement('textarea');input.value=value;input.style.position='fixed';input.style.opacity='0';document.body.append(input);input.select();const ok=document.execCommand('copy');input.remove();return ok}};
  const announce=(el,ja,en)=>{if(!el)return;const old=el.textContent;el.textContent=translate(ja,en);setTimeout(()=>el.textContent=old,1700)};
- const headings=[...content.querySelectorAll('h2,h3,h4')];const used=new Set([...document.querySelectorAll('[id]')].map(e=>e.id));
+ const headings=[...content.querySelectorAll('h2,h3,h4')];const used=new Set([...document.querySelectorAll('[id]')].filter(e=>!content.contains(e)).map(e=>e.id));
  headings.forEach((h,i)=>{let id=h.id||('section-'+(i+1));let base=id,n=2;while(used.has(id)){id=base+'-'+n++}used.add(id);h.id=id;
  const a=document.createElement('a');a.href='#'+encodeURIComponent(id);a.className='heading-anchor';a.setAttribute('aria-label',translate('見出しへのリンク','Link to heading'));a.textContent='#';h.append(a)});
  if(headings.length>=2){
