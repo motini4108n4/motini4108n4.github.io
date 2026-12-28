@@ -26,13 +26,64 @@ main{min-height:45vh}main section{margin:28px 0}main section a{display:inline-bl
 .post-content th,.post-content td{border:1px solid var(--line);padding:6px 10px}
 .post-content h2,.post-content h3{margin-top:1.8em}
 .post-content a{overflow-wrap:anywhere}
+
+/* Blog enhancements */
+html{scroll-behavior:smooth} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.post-content h2,.post-content h3,.post-content h4{scroll-margin-top:24px}
+.post-content h2{font-size:23px}.post-content h3{font-size:19px}.post-content h4{font-size:16px}
+.post-content h2,.post-content h3{margin-top:1.8em}
+.article-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0;color:var(--muted);font-size:12px}
+.article-tools button,.post-share button,.copy-code,.back-top{font-size:12px;min-height:38px}
+.article-toc{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:22px 0;background:color-mix(in srgb,var(--bg) 94%,var(--fg) 6%)}
+.article-toc summary{cursor:pointer;font-weight:600;min-height:26px}
+.article-toc ol{list-style:none;padding-left:0;margin:10px 0 0;counter-reset:section}
+.article-toc li{display:block;min-height:0;border:0;padding:3px 0;font-size:14px}
+.article-toc a{text-decoration:none}.article-toc a:hover{text-decoration:underline}.toc-depth-3{padding-left:18px!important}.toc-depth-4{padding-left:36px!important}
+.heading-anchor{margin-left:8px;font-size:.72em;opacity:.55;text-decoration:none}.heading-anchor:hover{opacity:1}
+.post-content pre{position:relative;padding-top:40px}.copy-code{position:absolute;right:8px;top:6px;padding:3px 9px}
+.post-content img[data-lightbox]{cursor:zoom-in}.post-content figure{margin:20px 0}.post-content figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:5px}
+.post-content .notice{margin:18px 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--link);border-radius:6px}
+.post-content .notice strong{display:block;margin-bottom:4px}.post-content .notice p{margin:5px 0}
+.post-content .notice-warning,.post-content .notice-caution{border-left-color:#c58c39}.post-content .notice-important{border-left-color:#7f75ca}
+.post-content details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:14px 0}
+.post-content details summary{cursor:pointer;font-weight:600}
+.post-tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tag-pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;text-decoration:none}
+.post-share,.post-pagination{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0}
+.post-pagination{border-top:1px solid var(--line);padding-top:18px;justify-content:space-between}
+.post-pagination a{max-width:47%;overflow-wrap:anywhere}
+.reading-progress{position:fixed;z-index:40;top:0;left:0;width:0;height:3px;background:var(--link);pointer-events:none}
+.back-top{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:35;background:var(--bg);box-shadow:0 2px 12px #0002;display:none}.back-top.show{display:block}
+.lightbox{position:fixed;inset:0;background:#000d;z-index:100;display:flex;align-items:center;justify-content:center;padding:32px;cursor:zoom-out}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain}.lightbox button{position:absolute;top:14px;right:14px;color:white;border-color:#fff8;background:#222a}
+.blog-controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.blog-controls input,.blog-controls select{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);padding:8px 12px;border-radius:6px;min-height:44px}
+.blog-controls input{flex:1;min-width:180px}
+.blog-count{font-size:12px;color:var(--muted)}
+.blog-list li[hidden]{display:none}
+@media(max-width:500px){.article-toc{padding:10px 12px}.post-content h2{font-size:21px}}
 </style></head><body><header><strong data-ja="もちちの倉庫" data-en="motiti’s Warehouse">もちちの倉庫</strong><nav><a href="/" data-ja="ホーム" data-en="Home">ホーム</a><a href="/projects.html" data-ja="プロジェクト" data-en="Projects">プロジェクト</a><a href="/blog/" data-ja="ブログ" data-en="Blog" aria-current="page">ブログ</a><a href="/links.html" data-ja="リンク" data-en="Links">リンク</a></nav><button id="lang">EN</button></header>
 <main><h1 data-ja="ブログ" data-en="Blog">ブログ</h1><p data-ja="備忘録やらいろいろ" data-en="Notes and various other things.">備忘録やらいろいろ</p>
 {% assign folder_articles = site.pages | where: "blog_post", true %}
 {% assign articles = folder_articles | concat: site.posts | sort: "date" | reverse %}
 {% if articles.size > 0 %}
+
+{% assign tags_string = '' %}
+<div class="blog-controls"><input type="search" id="blog-search" placeholder="記事を検索" aria-label="記事を検索"><select id="blog-tag" aria-label="タグで絞り込み"><option value="" data-ja="すべてのタグ" data-en="All tags">すべてのタグ</option>
+{% assign tags = site.tags | sort %}{% for tag in tags %}<option value="{{ tag[0] | escape }}">{{ tag[0] | escape }}</option>{% endfor %}
+{% for post in folder_articles %}{% for tag in post.tags %}{% assign escaped_tag = tag | escape %}{% capture marker %}|{{ escaped_tag }}|{% endcapture %}{% unless tags_string contains marker %}{% assign tags_string = tags_string | append: marker %}<option value="{{ escaped_tag }}">{{ escaped_tag }}</option>{% endunless %}{% endfor %}{% endfor %}
+</select></div><p class="blog-count" id="blog-count" aria-live="polite"></p>
 <ul class="blog-list">{% for post in articles %}
-<li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time><div><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></div>{% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}</li>
+<li data-tags="{% for tag in post.tags %}{{ tag | escape }}|{% endfor %}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time><div><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></div>{% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}</li>
 {% endfor %}</ul>{% else %}
 <p data-ja="記事はまだありません。公開した記事はここに表示されます。" data-en="No posts yet. Published articles will appear here.">記事はまだありません。公開した記事はここに表示されます。</p>
-{% endif %}</main><footer><a href="/licenses.html" data-ja="ライセンス・クレジット" data-en="Licenses &amp; Credits">ライセンス・クレジット</a> · <a href="https://github.com/motini4108n4">GitHub</a><p data-ja="非公式ファンプロジェクト。スプライト素材：PMD Sprite Repository。" data-en="Unofficial fan project. Sprite source: PMD Sprite Repository.">非公式ファンプロジェクト。スプライト素材：PMD Sprite Repository。</p>© 2026 motini4108n4</footer><script>const get=k=>{try{return localStorage.getItem(k)}catch{return null}};const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};let en=(get('portal-lang')||navigator.language).startsWith('en');function render(){document.documentElement.lang=en?'en':'ja';document.getElementById('lang').textContent=en?'JA':'EN';document.querySelectorAll('[data-ja]').forEach(e=>e.textContent=e.dataset[en?'en':'ja']);const h=document.querySelector('h1');if(h)document.title=h.textContent+' | '+(en?"motiti's Warehouse":'もちちの倉庫')}document.getElementById('lang').onclick=()=>{en=!en;save('portal-lang',en?'en':'ja');render()};render();</script></body></html>
+{% endif %}</main><footer><a href="/licenses.html" data-ja="ライセンス・クレジット" data-en="Licenses &amp; Credits">ライセンス・クレジット</a> · <a href="https://github.com/motini4108n4">GitHub</a><p data-ja="非公式ファンプロジェクト。スプライト素材：PMD Sprite Repository。" data-en="Unofficial fan project. Sprite source: PMD Sprite Repository.">非公式ファンプロジェクト。スプライト素材：PMD Sprite Repository。</p>© 2026 motini4108n4</footer><script>const get=k=>{try{return localStorage.getItem(k)}catch{return null}};const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};let en=(get('portal-lang')||navigator.language).startsWith('en');function render(){document.documentElement.lang=en?'en':'ja';document.getElementById('lang').textContent=en?'JA':'EN';document.querySelectorAll('[data-ja]').forEach(e=>e.textContent=e.dataset[en?'en':'ja']);const h=document.querySelector('h1');if(h)document.title=h.textContent+' | '+(en?"motiti's Warehouse":'もちちの倉庫')}document.getElementById('lang').onclick=()=>{en=!en;save('portal-lang',en?'en':'ja');render()};render();</script><script>
+(function(){
+ const input=document.getElementById('blog-search'),select=document.getElementById('blog-tag'),count=document.getElementById('blog-count');if(!input||!select)return;
+ const items=[...document.querySelectorAll('.blog-list>li')];const url=new URL(location.href);select.value=url.searchParams.get('tag')||'';
+ const refresh=()=>{let n=0;const q=input.value.trim().toLocaleLowerCase(),tag=select.value;
+ items.forEach(li=>{const matched=li.textContent.toLocaleLowerCase().includes(q)&&(!tag||li.dataset.tags.split('|').includes(tag));li.hidden=!matched;if(matched)n++});
+ const en=document.documentElement.lang==='en';count.textContent=en?n+' articles':n+'件の記事';const params=new URL(location.href);if(tag)params.searchParams.set('tag',tag);else params.searchParams.delete('tag');history.replaceState(null,'',params)};
+ input.addEventListener('input',refresh);select.addEventListener('change',refresh);document.addEventListener('portal-language-change',refresh);refresh();
+})();
+</script></body></html>
