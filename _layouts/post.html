@@ -68,7 +68,7 @@ html{scroll-behavior:smooth} @media(prefers-reduced-motion:reduce){html{scroll-b
 <div class="post-content">{{ content }}</div>
 {% assign post_tags = page.tags | default: empty %}
 {% if post_tags.size > 0 %}<div class="post-tags">{% for tag in post_tags %}<a class="tag-pill" href="{{ '/blog/' | relative_url }}?tag={{ tag | url_encode }}">{{ tag | escape }}</a>{% endfor %}</div>{% endif %}
-<div class="post-share"><button type="button" id="copy-link" data-ja="記事URLをコピー" data-en="Copy article URL">記事URLをコピー</button><a id="share-x" href="https://twitter.com/intent/tweet?url={{ page.url | absolute_url | url_encode }}&text={{ page.title | url_encode }}" target="_blank" rel="noopener noreferrer" data-ja="Xで共有" data-en="Share on X">Xで共有</a></div>
+<div class="post-share"><button type="button" id="copy-link" data-ja="記事URLをコピー" data-en="Copy article URL">記事URLをコピー</button><a id="share-x" href="https://twitter.com/intent/tweet?url={{ page.url | absolute_url | url_encode }}&text={{ page.title | url_encode }}" target="_blank" rel="noopener noreferrer" data-ja="Twitterで共有" data-en="Share on Twitter">Twitterで共有</a></div>
 {% assign all_articles = site.pages | where: "blog_post", true | concat: site.posts | sort: "date" %}
 {% for post in all_articles %}{% if post.url == page.url %}
 <div class="post-pagination">
